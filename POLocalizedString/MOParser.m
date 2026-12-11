@@ -96,8 +96,8 @@ typedef struct _mo_position {
 	if(fseek(fp, mo.orig_strings_addr, SEEK_SET) != 0)
 		goto cleanup;
 	
-	originals_lengths_length = mo.trans_strings_addr - mo.orig_strings_addr;
-	translations_lenghts_length = mo.hash_table_addr - mo.trans_strings_addr;
+	originals_lengths_length =
+	translations_lenghts_length = mo.num_strings * sizeof(mo_position);
 
 	originals = malloc(originals_lengths_length);
 	translations = malloc(translations_lenghts_length);
